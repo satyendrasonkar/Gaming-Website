@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>gaming website</title>
+    <link rel="stylesheet" href="style.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+
+<body>
+    <header>
+        <a href="#" class="logo">RPS.Gamers</a>
+        <ul class="nav">
+            <li><a href="#home">Home</a></li>
+            <li><a href="paid.html">Games</a></li>
+            <li><a href="freegames/ronit1.html">Free games</a></li>
+            <li><a href="tour.html">Tournament</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/contact.html">Contacts</a></li>
+            <li><a href="payment/payment.html">subscription</a></li>
+        </ul>
+        <div class="action">
+            <div class="searchbox">
+                <a href="#"><i class='bx bx-search'></i></a>
+                <input type="text" placeholder="search games">
+            </div>
+        </div>
+        <li><a href="#" id="profile-btn"><i class='bx bx-user-circle'></i> Profile</a></li>
+        <!-- home -->
+        <div class="togglemanu" oneclick="togglemanu();"></div>
+    </header>
+    <div class="banner" id="home">
+        <div class="bg">
+            <div class="content">
+                <h2>Hello Gamers <br>Welcome
+                    Game lover</h2>
+                <p>welcome to my website and enjoy the varoius typs of games and
+                    <br> enjoy ,and play with your friend and
+                    enjoy it
+                </p>
+                <a href="#" class="btn">join now</a>
+            </div>
+            <img src="home1.png" border-radius="50px">
+        </div>
+    </div>
+    <div class="about" id="about">
+        <div class="contentbx">
+            <h2>about us</h2>
+            <p>
+                Lorem ipsum dolor, sit amet consectetur adipisicing elit. Impedit nisi, quam porro itaque molestias
+                totam inventore laudantium perspiciatis repellat quia quaerat, sed temporibus aut similique expedita at
+                quidem ea blanditiis?
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Quaerat rem sed corrupti. Nesciunt ea pariatur,
+                nulla dicta similique soluta adipisci quasi facere dolor. Omnis soluta quia non ut voluptatem sed.
+                Lorem, ipsum dolor sit amet consectetur adipisicing elit. Minus, sunt? Excepturi mollitia, praesentium
+                debitis vel ut quod consequuntur assumenda nihil quo quam non sequi cumque esse blanditiis reprehenderit
+                ratione quis.
+            </p>
+            <a href="#">Read more</a>
+        </div>
+        <img src="logo.jpeg" width="700px" background="marge">
+    </div>
+
+<!-- Modal for Login and Sign Up -->
+<div id="modal" class="modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Login / Sign Up</h2>
+        <ul class="tab">
+            <li><a href="#login" class="active">Login</a></li>
+            <li><a href="#signup">Sign Up</a></li>
+        </ul>
+        <div id="login" class="form-section active">
+            <form>
+                <input type="text" placeholder="Username" required>
+                <input type="password" placeholder="Password" required>
+                <button type="submit">Login</button>
+            </form>
+        </div>
+        <div id="signup" class="form-section">
+            <form>
+                <input type="text" placeholder="Username" required>
+                <input type="email" placeholder="Email" required>
+                <input type="password" placeholder="Password" required>
+                <button type="submit">Sign Up</button>
+            </form>
+        </div>
+    </div>
+</div>
+<script>document.getElementById('profile-btn').onclick = function() {
+    document.getElementById('modal').style.display = "block";
+}
+
+document.getElementsByClassName('close')[0].onclick = function() {
+    document.getElementById('modal').style.display = "none";
+}
+
+window.onclick = function(event) {
+    if (event.target == document.getElementById('modal')) {
+        document.getElementById('modal').style.display = "none";
+    }
+}
+
+const tabs = document.querySelectorAll('.tab a');
+const formSections = document.querySelectorAll('.form-section');
+
+tabs.forEach(tab => {
+    tab.onclick = function(e) {
+        e.preventDefault();
+        tabs.forEach(t => t.classList.remove('active'));
+        formSections.forEach(section => section.classList.remove('active'));
+
+        tab.classList.add('active');
+        document.querySelector(tab.getAttribute('href')).classList.add('active');
+    }
+});
+</script>
+
+
+    <div class="games" id="games">
+        <h2>Popular games</h2>
+        <ul>
+            <li class="list active" data-filter="all">All</li>
+            <li class="list" data-filter="pc">Pc games</li>
+            <li class="list" data-filter="mobile">Mobile games</li>
+        </ul>
+        <div class="cardbx">
+            <div class="card" data-item="pc">
+                <img src="game2.jpg">
+                <div class="content">
+                    <h4>Grand theft auto</h4>
+                    <div class="progress-line"><span></span></div>
+                    <div class="info">
+                        <p>pricing<br><span>$10</span></p>
+                        <a href="payment/payment.html">play now</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-item="pc">
+                <img src="game4.jpg">
+                <div class="content">
+                    <h4>Batman arkham city</h4>
+                    <div class="progress-line"><span></span></div>
+                    <div class="info">
+                        <p>pricing<br><span>$10</span></p>
+                        <a href="payment/payment.html">play now</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-item="pc">
+                <img src="game3.jpg">
+                <div class="content">
+                    <h4>Assassins creed valhalla</h4>
+                    <div class="progress-line"><span></span></div>
+                    <div class="info">
+                        <p>pricing<br><span>$10</span></p>
+                        <a href="payment/payment.html">play now</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-item="mobile">
+                <img src="game5.jpg">
+                <div class="content">
+                    <h4>Free fire</h4>
+                    <div class="progress-line"><span></span></div>
+                    <div class="info">
+                        <p>pricing<br><span>$10</span></p>
+                        <a href="payment/payment.html">play now</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-item="pc">
+                <img src="game6.jpg">
+                <div class="content">
+                    <h4>Spider man</h4>
+                    <div class="progress-line"><span></span></div>
+                    <div class="info">
+                        <p>pricing<br><span>$10</span></p>
+                        <a href="payment/payment.html">play now</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-item="pc">
+                <img src="game7.jpg">
+                <div class="content">
+                    <h4>God of war</h4>
+                    <div class="progress-line"><span></span></div>
+                    <div class="info">
+                        <p>pricing<br><span>$10</span></p>
+                        <a href="payment/payment.html">play now</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-item="mobile">
+                <img src="game8.jpg">
+                <div class="content">
+                    <h4>Pubg mobile</h4>
+                    <div class="progress-line"><span></span></div>
+                    <div class="info">
+                        <p>pricing<br><span>$10</span></p>
+                        <a href="payment/payment.html">play now</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-item="mobile">
+                <img src="game.9.jpg">
+                <div class="content">
+                    <h4>theif</h4>
+                    <div class="progress-line"><span></span></div>
+                    <div class="info">
+                        <p>pricing<br><span>$10</span></p>
+                        <a href="payment/payment.html">play now</a>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="card" data-item="pc">
+                <img src="game10.jpg">
+                <div class="content">
+                    <h4>apix legend</h4>
+                    <div class="progress-line"><span></span></div>
+                    <div class="info">
+                        <p>pricing<br><span>$10</span></p>
+                        <a href="payment/payment.html">play now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- tournament -->
+    <div class="tournaments" id="maurya">
+        <h2>Live tournament</h2>
+        <div class="boxcx">
+            <div class="Box">
+                <img src="tour0.jpg">
+                <div class="content">
+                    <h4><span>120</span> matches in the progress....</h4>
+                    <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Veniam, hic provident!
+                        Alias nemo voluptate aut facere tempore, ex aspernatur laudantium, maxime magnam</p>
+                    <div class="btn">
+                        <a href="#" class="watch">Watch</a>
+                        <a href="#" class="join">join now</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="Box">
+                <img src="tour2.jpg">
+                <div class="content">
+                    <h4><span>100</span> matches in the progress....</h4>
+                    <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Veniam, hic provident!
+                        Alias nemo voluptate aut facere tempore, ex aspernatur laudantium, maxime magnam</p>
+                    <div class="btn">
+                        <a href="#" class="watch">Watch</a>
+                        <a href="#" class="join">join now</a>
+                    </div>
+                     </div>
+                     </div>
+
+                    <div class="Box">
+                        <img src="tour3.jpg">
+                        <div class="content">
+                            <h4><span>50</span> matches in the progress....</h4>
+                            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Veniam, hic provident!
+                                Alias nemo voluptate aut facere tempore, ex aspernatur laudantium, maxime magnam</p>
+                            <div class="btn">
+                                <a href="#" class="watch">Watch</a>
+                                <a href="#" class="join">join now</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="Box">
+                        <img src="tour4.jpg">
+                        <div class="content">
+                            <h4><span>90</span> matches in the progress....</h4>
+                            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Veniam, hic provident!
+                                Alias nemo voluptate aut facere tempore, ex aspernatur laudantium, maxime magnam</p>
+                            <div class="btn">
+                                <a href="#" class="watch">Watch</a>
+                                <a href="#" class="join">join now</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="Box">
+                        <img src="tour5.jpg">
+                        <div class="content">
+                            <h4><span>40</span> matches in the progress....</h4>
+                            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Veniam, hic provident!
+                                Alias nemo voluptate aut facere tempore, ex aspernatur laudantium, maxime magnam</p>
+                            <div class="btn">
+                                <a href="#" class="watch">Watch</a>
+                                <a href="#" class="join">join now</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="Box">
+                        <img src="tour6.jpg">
+                        <div class="content">
+                            <h4><span>75</span> matches in the progress....</h4>
+                            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Veniam, hic provident!
+                                Alias nemo voluptate aut facere tempore, ex aspernatur laudantium, maxime magnam</p>
+                            <div class="btn">
+                                <a href="#" class="watch">Watch</a>
+                                <a href="#" class="join">join now</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="Box">
+                        <img src="tour7.jpg">
+                        <div class="content">
+                            <h4><span>20</span> matches in the progress....</h4>
+                            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Veniam, hic provident!
+                                Alias nemo voluptate aut facere tempore, ex aspernatur laudantium, maxime magnam</p>
+                            <div class="btn">
+                                <a href="#" class="watch">Watch</a>
+                                <a href="#" class="join">join now</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="Box">
+                        <img src="tour8.jpg">
+                        <div class="content">
+                            <h4><span>120</span> matches in the progress....</h4>
+                            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Veniam, hic provident!
+                                Alias nemo voluptate aut facere tempore, ex aspernatur laudantium, maxime magnam</p>
+                            <div class="btn">
+                                <a href="#" class="watch">Watch</a>
+                                <a href="#" class="join">join now</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="Box">
+                        <img src="tour9.jpg">
+                        <div class="content">
+                            <h4><span>10</span> matches in the progress....</h4>
+                            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Veniam, hic provident!
+                                Alias nemo voluptate aut facere tempore, ex aspernatur laudantium, maxime magnam</p>
+                            <div class="btn">
+                                <a href="#" class="watch">Watch</a>
+                                <a href="#" class="join">join now</a>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+<div class="contact" id="contact">
+    <img src="contact me.webp">
+    <div class="form">
+        <h1>contact us</h1>
+        <div class="inputbx">
+            <p>enter name</p>
+            <input type="text" placeholder="full name">
+        </div>
+        <div class="inputbx">
+            <p>enter email</p>
+            <input type="text" placeholder="enter email">
+        </div>
+        <div class="inputbx">
+            <p>Message</p>
+            <textarea placeholder="type here..."></textarea>
+        </div>
+        <div class="inputbx">
+            <input type="submit" name="submit">
+        </div>
+    </div>
+</div>
+<!-- footer -->
+ <footer>
+    <div class="info">
+        <a href="#" class="ronit">RPS GAMERS</a>
+        <p><i class='bx bx-copyright'></i>2024 All Right Reserved</p>
+        <ul>
+            <li><a href="https://www.facebook.com/ronit.maurya.39?mibextid=ZbWKwL"><i class='bx bxl-facebook-circle' ></i></a></li>
+            <li><a href="https://www.linkedin.com/in/ronit-maurya-12b75727b?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"><i class='bx bxl-linkedin-square' ></i></a></li>
+            <li><a href="https://www.instagram.com/ronit_maurya_?igsh=cW5yZGdkN3RhMTY="><i class='bx bxl-instagram' ></i></a></li>
+            <li><a href="https://x.com/maurya_ron42009"><i class='bx bxl-twitter' ></i></a></li>
+        </ul>
+    </div>
+ <!--</footer> -->
+    <!-- sticky navbar -->
+    <script>
+        window.addEventListener('scroll', function () {
+            var header = document.querySelector('header');
+            header.classList.toggle('sticky', window.scrollY > 0);
+        });
+       
+        /*filter card*/
+        let list = document.querySelectorAll('.list');
+        let card = document.querySelectorAll('.card');
+
+        for (let i = 0; i < list.length; i++) {
+            list[i].addEventListener('click', function () {
+                for (let j = 0; j < list.length; j++) {
+                    list[j].classList.remove('active');
+                }
+                this.classList.add('active');
+
+                let dataFilter = this.getAttribute('data-filter');
+
+                for (let k = 0; k < card.length; k++) {
+                    card[k].classList.remove('active');
+                    card[k].classList.add('hide');
+
+                    if (card[k].getAttribute('data-item') == dataFilter || dataFilter == 'all') {
+                        card[k].classList.remove('hide');
+                        card[k].classList.add('active');
+                    }
+                }
+            })
+        }
+    </script>
+</body>
+
+</html>
